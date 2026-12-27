@@ -1,0 +1,15 @@
+services:
+  aurral-metadata-proxy:
+    build: .
+    container_name: aurral-metadata-proxy
+    environment:
+      - TZ=America/Los_Angeles
+      - UPSTREAM_METADATA_URL=https://data.aurral.org
+      # Optional: Spotify Web API credentials (can also be configured via /settings UI)
+      # - SPOTIFY_CLIENT_ID=
+      # - SPOTIFY_CLIENT_SECRET=
+    volumes:
+      - ./config:/config
+    ports:
+      - "3002:3002"
+    restart: unless-stopped
